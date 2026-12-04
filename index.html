@@ -6,6 +6,7 @@
 <body><h1>Lloyd Martin Pick 'Em Tracker</h1>
 <p>College football and NFL selections · All times Eastern</p>
 <nav class="tabs" role="tablist" aria-label="Pick weeks">
+<button type="button" class="tab" id="tab-dec4lloyd" role="tab" aria-selected="false" aria-controls="panel-dec4lloyd" tabindex="-1">Lloyd Martin · Dec 4–5</button>
 <button type="button" class="tab active" id="tab-week13" role="tab" aria-selected="true" aria-controls="panel-week13" tabindex="0">Lloyd Martin · Nov 27–28</button>
 <button type="button" class="tab" id="tab-week12" role="tab" aria-selected="false" aria-controls="panel-week12" tabindex="-1">Lloyd Martin · Nov 20–21</button>
 <button type="button" class="tab" id="tab-dec4trades" role="tab" aria-selected="false" aria-controls="panel-dec4trades" tabindex="-1">Dec 3–4 · Trades</button>
@@ -31,6 +32,7 @@
 <button type="button" class="tab" id="tab-midweek" role="tab" aria-selected="false" aria-controls="panel-midweek" tabindex="-1">Oct 22–23 Archive</button>
 <button type="button" class="tab" id="tab-nfl" role="tab" aria-selected="false" aria-controls="panel-nfl" tabindex="-1">NFL Smoker · Oct 29–Nov 2</button>
 </nav>
+<section id="panel-dec4lloyd" role="tabpanel" aria-labelledby="tab-dec4lloyd" hidden><h2>Lloyd Martin · December 4–5 Pick’Em Card</h2><p class="note">Six confirmed ATS selections at locked contest spreads · UTSA is the 2× Best Pick · Dates inferred from championship weekend; kickoff times omitted where unconfirmed.</p><div class="stats"><div class="stat"><small>ATS record (W–L–P)</small><strong id="dec4lloyd-record">0–0–0</strong></div><div class="stat"><small>Contest points</small><strong id="dec4lloyd-points">0 / 7</strong></div><div class="stat"><small>Games completed</small><strong id="dec4lloyd-completed">0 / 6</strong></div></div><button id="refresh-dec4lloyd" type="button">↻ Refresh scores</button><span id="dec4lloyd-updated" class="note" aria-live="polite">Preparing scoreboard…</span><div class="grid" id="dec4lloyd-picks"></div></section>
 <section id="panel-week13" role="tabpanel" aria-labelledby="tab-week13">
 <h2>Lloyd Martin · November 27–28 Pick’Em Card</h2>
 <p class="note">Six ATS selections from the Lloyd Martin contest · Florida is the 2× Best Pick.</p>
@@ -1466,6 +1468,7 @@ const bearPicks=[
     "venue": "vs."
   }
 ];
+const dec4LloydPicks=[{"team":"Utah","opponent":"Texas Tech","spread":-2.5,"date":"20261204","venue":"vs.","time":"8:00 PM"},{"team":"New Mexico","opponent":"North Dakota State","spread":-6.5,"date":"20261204","venue":"vs.","time":"9:00 PM"},{"team":"Wake Forest","opponent":"Miami (FL)","spread":3.5,"date":"20261205","venue":"at"},{"team":"Texas","opponent":"Georgia","spread":8.5,"date":"20261205","venue":"at"},{"team":"UTSA","opponent":"North Texas","spread":-6.5,"date":"20261205","venue":"vs.","best":true},{"team":"Indiana","opponent":"UCLA","spread":-13.5,"date":"20261205","venue":"vs."}];
 const week13Picks=[
 {team:'Florida',opponent:'Florida State',spread:-6.5,date:'20261127',time:'3:30 PM',venue:'at',best:true},
 {team:'Wisconsin',opponent:'Minnesota',spread:-7.5,date:'20261127',time:'7:30 PM',venue:'vs.'},
@@ -1930,6 +1933,7 @@ document.getElementById('new-ml-record').textContent=w+'–'+l+'–'+p;
 document.getElementById('new-ml-completed').textContent=done+' / '+moneylinePicks.length;
 }
 function renderBear(){renderPickCollection(bearPicks,'bear-picks','bear-record','bear-completed',null);}
+function renderDec4Lloyd(){renderPickCollection(dec4LloydPicks,"dec4lloyd-picks","dec4lloyd-record","dec4lloyd-completed","dec4lloyd-points");}
 function renderWeek13(){renderPickCollection(week13Picks,'week13-picks','week13-record','week13-completed','week13-points');}
 function renderWeek12(){renderPickCollection(week12Picks,'week12-picks','week12-record','week12-completed','week12-points');}
 function renderNov14(){renderPickCollection(nov14Picks,'nov14-picks','nov14-record','nov14-completed','nov14-points');}
@@ -1967,10 +1971,10 @@ week13Label.textContent=good.length?' Updated '+new Date().toLocaleTimeString()+
 async function refresh(){
 const label=document.getElementById('updated'),currentLabel=document.getElementById('current-updated'),midweekLabel=document.getElementById('midweek-updated');
 label.textContent=' Checking ESPN…';currentLabel.textContent=' Checking ESPN…';midweekLabel.textContent=' Checking ESPN…';document.getElementById('nov14-updated').textContent=label.textContent;
-const dates=[...new Set(['20261015','20261017',...week13Picks.map(p=>p.date),...week12Picks.map(p=>p.date),...nov21FanDuelTickets.flatMap(t=>t.legs).map(p=>p.date),...nov14Picks.map(p=>p.date),...nov14DraftKingsTickets.flatMap(t=>t.legs).filter(p=>p.date).map(p=>p.date),...nov10DraftKingsTickets.flatMap(t=>t.legs).filter(p=>p.date).map(p=>p.date),...nov7DraftKingsTickets.flatMap(t=>t.legs).filter(p=>p.date).map(p=>p.date),...nov3DraftKingsTickets.flatMap(t=>t.legs).map(p=>p.date),...week9DraftKingsTickets.flatMap(t=>t.legs).filter(p=>p.date).map(p=>p.date),...bearPicks.map(p=>p.date),...week10Picks.map(p=>p.date),...week9Picks.map(p=>p.date),...currentPicks.map(p=>p.date),...midweekPicks.map(p=>p.date),...moneylinePicks.map(p=>p.date)])];
+const dates=[...new Set(['20261015','20261017',...dec4LloydPicks.map(p=>p.date),...week13Picks.map(p=>p.date),...week12Picks.map(p=>p.date),...nov21FanDuelTickets.flatMap(t=>t.legs).map(p=>p.date),...nov14Picks.map(p=>p.date),...nov14DraftKingsTickets.flatMap(t=>t.legs).filter(p=>p.date).map(p=>p.date),...nov10DraftKingsTickets.flatMap(t=>t.legs).filter(p=>p.date).map(p=>p.date),...nov7DraftKingsTickets.flatMap(t=>t.legs).filter(p=>p.date).map(p=>p.date),...nov3DraftKingsTickets.flatMap(t=>t.legs).map(p=>p.date),...week9DraftKingsTickets.flatMap(t=>t.legs).filter(p=>p.date).map(p=>p.date),...bearPicks.map(p=>p.date),...week10Picks.map(p=>p.date),...week9Picks.map(p=>p.date),...currentPicks.map(p=>p.date),...midweekPicks.map(p=>p.date),...moneylinePicks.map(p=>p.date)])];
 const results=await Promise.allSettled(dates.map(async date=>{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates='+date+'&groups=80&limit=500&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return {date,data:await r.json()}}));
 const good=results.filter(x=>x.status==='fulfilled').map(x=>x.value);
-if(!good.length){label.textContent=' ESPN feed unavailable. Retry later.';currentLabel.textContent=label.textContent;midweekLabel.textContent=label.textContent;document.getElementById('week13-updated').textContent=label.textContent;renderWeek13();document.getElementById('week12-updated').textContent=label.textContent;renderWeek12();document.getElementById('nov14-updated').textContent=label.textContent;renderNov14();document.getElementById('bear-updated').textContent=label.textContent;renderBear();document.getElementById('week10-updated').textContent=label.textContent;renderWeek10();document.getElementById('week9-updated').textContent=label.textContent;renderWeek9();render();renderCurrent();return;}
+if(!good.length){renderDec4Lloyd();document.getElementById('dec4lloyd-updated').textContent=' ESPN feed unavailable. Retry later.';label.textContent=' ESPN feed unavailable. Retry later.';currentLabel.textContent=label.textContent;midweekLabel.textContent=label.textContent;document.getElementById('week13-updated').textContent=label.textContent;renderWeek13();document.getElementById('week12-updated').textContent=label.textContent;renderWeek12();document.getElementById('nov14-updated').textContent=label.textContent;renderNov14();document.getElementById('bear-updated').textContent=label.textContent;renderBear();document.getElementById('week10-updated').textContent=label.textContent;renderWeek10();document.getElementById('week9-updated').textContent=label.textContent;renderWeek9();render();renderCurrent();return;}
 const refreshedDates=new Set(good.map(x=>x.date));
 events=events.filter(e=>e.trackerLeague||!refreshedDates.has(e.trackerDate)).concat(good.flatMap(x=>(x.data.events||[]).map(e=>({...e,trackerDate:x.date,trackerUpdated:Date.now()}))));
 const matches=picks.filter(p=>find(p)).length;
@@ -1981,6 +1985,7 @@ const failed=results.length-good.length,stamp=new Date().toLocaleTimeString();
 label.textContent=' Updated '+stamp+' · '+matches+'/6 previous ATS games matched'+(failed?' · '+failed+' date feeds unavailable':'');
 currentLabel.textContent=' Updated '+stamp+' · '+currentMatches+'/'+currentPicks.length+' current ATS games matched · '+moneylineMatches+'/'+moneylinePicks.length+' moneyline games matched'+(failed?' · '+failed+' date feeds unavailable':'');
 midweekLabel.textContent=' Updated '+stamp+' · '+midweekMatches+'/'+midweekPicks.length+' archived midweek games matched';
+renderDec4Lloyd();document.getElementById('dec4lloyd-updated').textContent=' Updated '+stamp+' · '+dec4LloydPicks.filter(p=>find([p.team,p.opponent,p.spread],p.date)).length+'/6 games matched';
 renderWeek13();document.getElementById('week13-updated').textContent=' Updated '+stamp+' · '+week13Picks.filter(p=>find([p.team,p.opponent,p.spread],p.date)).length+'/6 games matched'+(failed?' · '+failed+' date feeds unavailable':'');
 renderWeek12();document.getElementById('week12-updated').textContent=' Updated '+stamp+' · '+week12Picks.filter(p=>find([p.team,p.opponent,p.spread],p.date)).length+'/6 games matched'+(failed?' · '+failed+' date feeds unavailable':'');renderNov14();document.getElementById('nov14-updated').textContent=' Updated '+stamp+' · '+nov14Picks.filter(p=>find([p.team,p.opponent,p.spread],p.date)).length+'/6 games matched'+(failed?' · '+failed+' date feeds unavailable':'');
 renderBear();document.getElementById('bear-updated').textContent=' Updated '+stamp+' · '+bearPicks.filter(p=>find([p.team,p.opponent,p.spread],p.date)).length+'/7 games matched';
@@ -1991,6 +1996,7 @@ render();renderCurrent();
 document.getElementById('refresh').addEventListener('click',refresh);
 document.getElementById('refresh-current').addEventListener('click',refresh);
 document.getElementById('refresh-bear').addEventListener('click',refresh);
+document.getElementById('refresh-dec4lloyd').addEventListener('click',refresh);
 document.getElementById('refresh-week13').addEventListener('click',refresh);
 document.getElementById('refresh-week12').addEventListener('click',refresh);
 document.getElementById('refresh-nov14').addEventListener('click',refresh);
@@ -2015,5 +2021,5 @@ async function refreshBasketball(){
   renderWeek9DraftKings(nov22FanDuelTickets,'nov22-fd-tickets');
   renderWeek9DraftKings(nov27DraftKingsTickets,'nov27-dk-tickets');renderWeek9DraftKings(nov25DraftKingsTickets,'nov25-dk-tickets');renderWeek9DraftKings(nov23DraftKingsTickets,'nov23-dk-tickets');
 }
-renderWeek13();renderWeek12();renderNov14();renderBear();renderWeek10();renderWeek9();render();renderCurrent();renderNFL();selectTab('week13');refresh();refreshNFL();refreshBasketball();setInterval(refresh,60000);setInterval(refreshNFL,60000);setInterval(refreshBasketball,60000);
+renderDec4Lloyd();renderWeek13();renderWeek12();renderNov14();renderBear();renderWeek10();renderWeek9();render();renderCurrent();renderNFL();selectTab('dec4lloyd');refresh();refreshNFL();refreshBasketball();setInterval(refresh,60000);setInterval(refreshNFL,60000);setInterval(refreshBasketball,60000);
 </script></body></html>
