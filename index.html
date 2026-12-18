@@ -6,6 +6,7 @@
 <body><h1>Lloyd Martin Pick 'Em Tracker</h1>
 <p>College football and NFL selections · All times Eastern</p>
 <nav class="tabs" role="tablist" aria-label="Pick weeks">
+<button type="button" class="tab" id="tab-dec18bets" role="tab" aria-selected="false" aria-controls="panel-dec18bets" tabindex="-1">Dec 18–19 · Bets</button>
 <button type="button" class="tab" id="tab-cfpdec" role="tab" aria-selected="false" aria-controls="panel-cfpdec" tabindex="-1">CFP First Round · Dec 18–19</button>
 <button type="button" class="tab" id="tab-bowldec" role="tab" aria-selected="false" aria-controls="panel-bowldec" tabindex="-1">Lloyd Martin · Bowl Week</button>
 <button type="button" class="tab" id="tab-dec4lloyd" role="tab" aria-selected="false" aria-controls="panel-dec4lloyd" tabindex="-1">Lloyd Martin · Dec 4–5</button>
@@ -37,6 +38,7 @@
 <button type="button" class="tab" id="tab-midweek" role="tab" aria-selected="false" aria-controls="panel-midweek" tabindex="-1">Oct 22–23 Archive</button>
 <button type="button" class="tab" id="tab-nfl" role="tab" aria-selected="false" aria-controls="panel-nfl" tabindex="-1">NFL Smoker · Oct 29–Nov 2</button>
 </nav>
+<section id="panel-dec18bets" role="tabpanel" aria-labelledby="tab-dec18bets" hidden><h2>December 18–19, 2026 · Bets</h2><p class="note">Four open tickets from December 18 screenshots. All times Eastern. Separate from Pick’Em points. Grand Canyon–Florida appears across both screenshots and is counted once.</p><div class="stats"><div class="stat"><small>Total wager</small><strong>$42.00</strong></div><div class="stat"><small>Combined displayed payout</small><strong>$131.57</strong></div><div class="stat"><small>Potential net profit if all pay in full</small><strong>$89.57</strong></div><div class="stat"><small>Tickets at capture</small><strong>4</strong></div></div><button id="refresh-dec18bets" type="button">↻ Refresh scores</button><div class="grid"><article class="card"><h3>2-bet round robin (+2791 shown)</h3><div class="pick">Kennesaw State · South Alabama · Connecticut · Indiana</div><p><span class="status">Open at capture · selections incomplete</span></p><p>Wager $12.00 · Displayed payout $57.82</p><p class="note">Individual markets, lines, odds, opponents and dates are not visible. Manual confirmation required; no automatic settlement.</p></article></div><div class="grid" id="dec18-bet-tickets"></div></section>
 <section id="panel-cfpdec" role="tabpanel" aria-labelledby="tab-cfpdec" hidden><h2>College Football Playoff · First Round · December 18–19, 2026</h2><p class="note">Four ATS picks transcribed from the December 17 screenshot. Spreads are screenshot values; tracking only, not submitted to the contest. All times Eastern.</p><div class="stats"><div class="stat"><small>ATS record (W–L–P)</small><strong id="cfpdec-record">0–0–0</strong></div><div class="stat"><small>Games completed</small><strong id="cfpdec-completed">0 / 4</strong></div></div><button id="refresh-cfpdec" type="button">↻ Refresh scores</button><span id="cfpdec-updated" class="note" aria-live="polite">Preparing scoreboard…</span><div class="grid" id="cfpdec-picks"></div></section>
 <section id="panel-bowldec" role="tabpanel" aria-labelledby="tab-bowldec" hidden><h2>Lloyd Martin · December 12–18 Pick’Em Card</h2><p class="note">Five ATS picks · One point each · Times Eastern</p><div class="stats"><div class="stat"><small>ATS record (W–L–P)</small><strong id="bowldec-record">0–0–0</strong></div><div class="stat"><small>Contest points</small><strong id="bowldec-points">0 / 5</strong></div><div class="stat"><small>Games completed</small><strong id="bowldec-completed">0 / 5</strong></div></div><button id="refresh-bowldec" type="button">↻ Refresh scores</button><span id="bowldec-updated" class="note" aria-live="polite">Preparing scoreboard…</span><div class="grid" id="bowldec-picks"></div></section>
 <section id="panel-dec4lloyd" role="tabpanel" aria-labelledby="tab-dec4lloyd" hidden><h2>Lloyd Martin · December 4–5 Pick’Em Card</h2><p class="note">Six confirmed ATS selections at locked contest spreads · UTSA is the 2× Best Pick · Dates inferred from championship weekend; kickoff times omitted where unconfirmed.</p><div class="stats"><div class="stat"><small>ATS record (W–L–P)</small><strong id="dec4lloyd-record">0–0–0</strong></div><div class="stat"><small>Contest points</small><strong id="dec4lloyd-points">0 / 7</strong></div><div class="stat"><small>Games completed</small><strong id="dec4lloyd-completed">0 / 6</strong></div></div><button id="refresh-dec4lloyd" type="button">↻ Refresh scores</button><span id="dec4lloyd-updated" class="note" aria-live="polite">Preparing scoreboard…</span><div class="grid" id="dec4lloyd-picks"></div></section>
@@ -2054,6 +2056,67 @@ const week9DraftKingsTickets=[
     ]
   }
 ];
+const dec18BetTickets=[
+  {
+    "title": "Indiana–BYU total · single",
+    "notes": "Wager $10.00 · Potential payout $19.09 · Open at capture.",
+    "legs": [
+      {
+        "label": "Under 43.5",
+        "odds": "−110",
+        "team": "Indiana",
+        "opponent": "BYU",
+        "date": "20261218",
+        "market": "total",
+        "line": 43.5,
+        "detail": "Indiana at BYU · Dec 18 · 8:00 PM ET"
+      }
+    ]
+  },
+  {
+    "title": "Grand Canyon–Florida total · single",
+    "notes": "Wager $10.00 · Potential payout $19.52 · Open at capture.",
+    "legs": [
+      {
+        "label": "Under 150.5",
+        "odds": "−105",
+        "team": "Grand Canyon",
+        "opponent": "Florida",
+        "date": "20261218",
+        "league": "mens-college-basketball",
+        "market": "total",
+        "line": 150.5,
+        "detail": "Grand Canyon at Florida · Dec 18 · 6:00 PM ET"
+      }
+    ]
+  },
+  {
+    "title": "Texas / Miami (FL) · 2-bet parlay (+251)",
+    "notes": "Wager $10.00 · Potential payout $35.14 · Open at capture.",
+    "legs": [
+      {
+        "label": "Texas team total over 35.5",
+        "odds": "−105",
+        "team": "Texas",
+        "opponent": "Boise State",
+        "date": "20261219",
+        "market": "team-over",
+        "line": 35.5,
+        "detail": "Boise State at Texas · Dec 19 · 3:30 PM ET"
+      },
+      {
+        "label": "Miami (FL) team total over 35.5",
+        "odds": "−125",
+        "team": "Miami (FL)",
+        "opponent": "Texas Tech",
+        "date": "20261219",
+        "market": "team-over",
+        "line": 35.5,
+        "detail": "Texas Tech at Miami (FL) · Dec 19 · 7:30 PM ET"
+      }
+    ]
+  }
+];
 const scoringModel={
   nfl:{periods:4,seconds:900,margin:14,total:14,team:10},
   'college-football':{periods:4,seconds:900,margin:19,total:18,team:13},
@@ -2253,6 +2316,7 @@ week15Label.textContent=good.length?' Updated '+new Date().toLocaleTimeString()+
 week14Label.textContent=good.length?' Updated '+new Date().toLocaleTimeString()+' · '+nflDec10Picks.filter(p=>find([p.team,p.opponent,p.spread],p.date,'nfl')).length+'/'+nflDec10Picks.length+' NFL games matched'+(good.length<results.length?' · Some date feeds unavailable':''):' ESPN NFL feed unavailable. Retry later.';
 }
 async function refresh(){
+renderWeek9DraftKings(dec18BetTickets,'dec18-bet-tickets');
 const label=document.getElementById('updated'),currentLabel=document.getElementById('current-updated'),midweekLabel=document.getElementById('midweek-updated');
 label.textContent=' Checking ESPN…';currentLabel.textContent=' Checking ESPN…';midweekLabel.textContent=' Checking ESPN…';document.getElementById('nov14-updated').textContent=label.textContent;
 const dates=[...new Set(['20261015','20261017',...cfpDecPicks.map(p=>p.date),...bowlDecPicks.slice(1).map(p=>p.date),...dec4LloydPicks.map(p=>p.date),...week13Picks.map(p=>p.date),...week12Picks.map(p=>p.date),...nov21FanDuelTickets.flatMap(t=>t.legs).map(p=>p.date),...nov14Picks.map(p=>p.date),...nov14DraftKingsTickets.flatMap(t=>t.legs).filter(p=>p.date).map(p=>p.date),...nov10DraftKingsTickets.flatMap(t=>t.legs).filter(p=>p.date).map(p=>p.date),...nov7DraftKingsTickets.flatMap(t=>t.legs).filter(p=>p.date).map(p=>p.date),...nov3DraftKingsTickets.flatMap(t=>t.legs).map(p=>p.date),...week9DraftKingsTickets.flatMap(t=>t.legs).filter(p=>p.date).map(p=>p.date),...bearPicks.map(p=>p.date),...week10Picks.map(p=>p.date),...week9Picks.map(p=>p.date),...currentPicks.map(p=>p.date),...midweekPicks.map(p=>p.date),...moneylinePicks.map(p=>p.date)])];
@@ -2265,6 +2329,7 @@ const matches=picks.filter(p=>find(p)).length;
 const currentMatches=currentPicks.filter(p=>find([p.team,p.opponent,p.spread])).length;
 const midweekMatches=midweekPicks.filter(p=>find([p.team,p.opponent,p.spread])).length;
 const moneylineMatches=moneylinePicks.filter(p=>find([p.team,p.opponent,0],p.date)).length;
+renderWeek9DraftKings(dec18BetTickets,'dec18-bet-tickets');
 const failed=results.length-good.length,stamp=new Date().toLocaleTimeString();
 label.textContent=' Updated '+stamp+' · '+matches+'/6 previous ATS games matched'+(failed?' · '+failed+' date feeds unavailable':'');
 currentLabel.textContent=' Updated '+stamp+' · '+currentMatches+'/'+currentPicks.length+' current ATS games matched · '+moneylineMatches+'/'+moneylinePicks.length+' moneyline games matched'+(failed?' · '+failed+' date feeds unavailable':'');
@@ -2280,6 +2345,7 @@ renderWeek9();document.getElementById('week9-updated').textContent=' Updated '+s
 render();renderCurrent();
 }
 document.getElementById('refresh').addEventListener('click',refresh);
+document.getElementById('refresh-dec18bets').addEventListener('click',()=>{refresh();refreshBasketball();});
 document.getElementById('refresh-current').addEventListener('click',refresh);
 document.getElementById('refresh-bear').addEventListener('click',refresh);
 document.getElementById('refresh-cfpdec').addEventListener('click',refresh);
@@ -2300,7 +2366,7 @@ document.getElementById('refresh-nfldec10').addEventListener('click',refreshNFL)
 document.getElementById('refresh-nfldec3').addEventListener('click',refreshNFL);
 async function refreshBasketball(){
   const league='mens-college-basketball';
-  const dates=new Set([...nov22FanDuelTickets,...nov23DraftKingsTickets,...nov25DraftKingsTickets,...nov27DraftKingsTickets].flatMap(ticket=>ticket.legs).filter(p=>p.league===league).map(p=>p.date));
+  const dates=new Set([...dec18BetTickets,...nov22FanDuelTickets,...nov23DraftKingsTickets,...nov25DraftKingsTickets,...nov27DraftKingsTickets].flatMap(ticket=>ticket.legs).filter(p=>p.league===league).map(p=>p.date));
   await Promise.allSettled([...dates].map(async date=>{
     const response=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/'+league+'/scoreboard?groups=50&limit=500&dates='+date,{cache:'no-store'});
     if(!response.ok)throw Error('HTTP '+response.status);
@@ -2308,8 +2374,9 @@ async function refreshBasketball(){
     events=events.filter(e=>e.trackerLeague!==league||e.trackerDate!==date)
       .concat((data.events||[]).map(e=>({...e,trackerDate:date,trackerLeague:league,trackerUpdated:Date.now()})));
   }));
+  renderWeek9DraftKings(dec18BetTickets,'dec18-bet-tickets');
   renderWeek9DraftKings(nov22FanDuelTickets,'nov22-fd-tickets');
   renderWeek9DraftKings(nov27DraftKingsTickets,'nov27-dk-tickets');renderWeek9DraftKings(nov25DraftKingsTickets,'nov25-dk-tickets');renderWeek9DraftKings(nov23DraftKingsTickets,'nov23-dk-tickets');
 }
-renderCFPDec();renderBowlDec();renderDec4Lloyd();renderWeek13();renderWeek12();renderNov14();renderBear();renderWeek10();renderWeek9();render();renderCurrent();renderNFL();selectTab('cfpdec');refresh();refreshNFL();refreshBasketball();setInterval(refresh,60000);setInterval(refreshNFL,60000);setInterval(refreshBasketball,60000);
+renderCFPDec();renderBowlDec();renderDec4Lloyd();renderWeek13();renderWeek12();renderNov14();renderBear();renderWeek10();renderWeek9();render();renderCurrent();renderNFL();renderWeek9DraftKings(dec18BetTickets,'dec18-bet-tickets');selectTab('dec18bets');refresh();refreshNFL();refreshBasketball();setInterval(refresh,60000);setInterval(refreshNFL,60000);setInterval(refreshBasketball,60000);
 </script></body></html>
