@@ -6,7 +6,7 @@
 <body><h1>Lloyd Martin Pick 'Em Tracker</h1>
 <p>College football and NFL selections · All times Eastern</p>
 <nav class="tabs" role="tablist" aria-label="Pick weeks">
-<button type="button" class="tab" id="tab-dec18bets" role="tab" aria-selected="false" aria-controls="panel-dec18bets" tabindex="-1">Dec 18–22 · Bets</button>
+<button type="button" class="tab" id="tab-dec18bets" role="tab" aria-selected="false" aria-controls="panel-dec18bets" tabindex="-1">Dec 18–26 · Bets</button>
 <button type="button" class="tab" id="tab-cfpdec" role="tab" aria-selected="false" aria-controls="panel-cfpdec" tabindex="-1">CFP First Round · Dec 18–19</button>
 <button type="button" class="tab" id="tab-bowldec" role="tab" aria-selected="false" aria-controls="panel-bowldec" tabindex="-1">Lloyd Martin · Bowl Week</button>
 <button type="button" class="tab" id="tab-dec4lloyd" role="tab" aria-selected="false" aria-controls="panel-dec4lloyd" tabindex="-1">Lloyd Martin · Dec 4–5</button>
@@ -38,7 +38,7 @@
 <button type="button" class="tab" id="tab-midweek" role="tab" aria-selected="false" aria-controls="panel-midweek" tabindex="-1">Oct 22–23 Archive</button>
 <button type="button" class="tab" id="tab-nfl" role="tab" aria-selected="false" aria-controls="panel-nfl" tabindex="-1">NFL Smoker · Oct 29–Nov 2</button>
 </nav>
-<section id="panel-dec18bets" role="tabpanel" aria-labelledby="tab-dec18bets" hidden><h2>December 18–22, 2026 · Bets</h2><p class="note">Seven tickets captured open in December 18–21 screenshots. All times Eastern. Separate from Pick’Em points. Grand Canyon–Florida appears across both screenshots and is counted once.</p><div class="stats"><div class="stat"><small>Total wager</small><strong>$70.00</strong></div><div class="stat"><small>Combined displayed payout</small><strong>$210.87</strong></div><div class="stat"><small>Potential net profit if all pay in full</small><strong>$140.87</strong></div><div class="stat"><small>Tickets at capture</small><strong>7</strong></div></div><button id="refresh-dec18bets" type="button">↻ Refresh scores</button><div class="grid"><article class="card"><h3>2-bet round robin (+2791 shown)</h3><div class="pick">Kennesaw State · South Alabama · Connecticut · Indiana</div><p><span class="status">Open at capture · selections incomplete</span></p><p>Wager $12.00 · Displayed payout $57.82</p><p class="note">Individual markets, lines, odds, opponents and dates are not visible. Manual confirmation required; no automatic settlement.</p></article></div><div class="grid" id="dec18-bet-tickets"></div></section>
+<section id="panel-dec18bets" role="tabpanel" aria-labelledby="tab-dec18bets" hidden><h2>December 18–26, 2026 · Bets</h2><p class="note">Eight tickets captured open in December 18–23 screenshots. All times Eastern. Separate from Pick’Em points. Grand Canyon–Florida appears across both screenshots and is counted once.</p><div class="stats"><div class="stat"><small>Total wager</small><strong>$86.50</strong></div><div class="stat"><small>Combined displayed payout</small><strong>$271.92</strong></div><div class="stat"><small>Potential net profit if all pay in full</small><strong>$185.42</strong></div><div class="stat"><small>Tickets at capture</small><strong>8</strong></div></div><button id="refresh-dec18bets" type="button">↻ Refresh scores</button><div class="grid"><article class="card"><h3>2-bet round robin (+2791 shown)</h3><div class="pick">Kennesaw State · South Alabama · Connecticut · Indiana</div><p><span class="status">Open at capture · selections incomplete</span></p><p>Wager $12.00 · Displayed payout $57.82</p><p class="note">Individual markets, lines, odds, opponents and dates are not visible. Manual confirmation required; no automatic settlement.</p></article></div><div class="grid" id="dec18-bet-tickets"></div></section>
 <section id="panel-cfpdec" role="tabpanel" aria-labelledby="tab-cfpdec" hidden><h2>College Football Playoff · First Round · December 18–19, 2026</h2><p class="note">Four ATS picks transcribed from the December 17 screenshot. Spreads are screenshot values; tracking only, not submitted to the contest. All times Eastern.</p><div class="stats"><div class="stat"><small>ATS record (W–L–P)</small><strong id="cfpdec-record">0–0–0</strong></div><div class="stat"><small>Games completed</small><strong id="cfpdec-completed">0 / 4</strong></div></div><button id="refresh-cfpdec" type="button">↻ Refresh scores</button><span id="cfpdec-updated" class="note" aria-live="polite">Preparing scoreboard…</span><div class="grid" id="cfpdec-picks"></div></section>
 <section id="panel-bowldec" role="tabpanel" aria-labelledby="tab-bowldec" hidden><h2>Lloyd Martin · December 12–18 Pick’Em Card</h2><p class="note">Five ATS picks · One point each · Times Eastern</p><div class="stats"><div class="stat"><small>ATS record (W–L–P)</small><strong id="bowldec-record">0–0–0</strong></div><div class="stat"><small>Contest points</small><strong id="bowldec-points">0 / 5</strong></div><div class="stat"><small>Games completed</small><strong id="bowldec-completed">0 / 5</strong></div></div><button id="refresh-bowldec" type="button">↻ Refresh scores</button><span id="bowldec-updated" class="note" aria-live="polite">Preparing scoreboard…</span><div class="grid" id="bowldec-picks"></div></section>
 <section id="panel-dec4lloyd" role="tabpanel" aria-labelledby="tab-dec4lloyd" hidden><h2>Lloyd Martin · December 4–5 Pick’Em Card</h2><p class="note">Six confirmed ATS selections at locked contest spreads · UTSA is the 2× Best Pick · Dates inferred from championship weekend; kickoff times omitted where unconfirmed.</p><div class="stats"><div class="stat"><small>ATS record (W–L–P)</small><strong id="dec4lloyd-record">0–0–0</strong></div><div class="stat"><small>Contest points</small><strong id="dec4lloyd-points">0 / 7</strong></div><div class="stat"><small>Games completed</small><strong id="dec4lloyd-completed">0 / 6</strong></div></div><button id="refresh-dec4lloyd" type="button">↻ Refresh scores</button><span id="dec4lloyd-updated" class="note" aria-live="polite">Preparing scoreboard…</span><div class="grid" id="dec4lloyd-picks"></div></section>
@@ -2057,6 +2057,62 @@ const week9DraftKingsTickets=[
   }
 ];
 const dec18BetTickets=[
+{
+  "title": "Air Force / Liberty / UNLV / Northwestern / James Madison · 2-bet round robin (+5450 shown)",
+  "notes": "Wager $16.50 · Displayed payout $61.05 · Open at capture. Five visible spread selections; ticket-level wager and payout, not individual straight bets. James Madison kickoff time is cropped.",
+  "legs": [
+    {
+      "label": "Air Force −9.5",
+      "odds": "−110",
+      "team": "Air Force",
+      "opponent": "UTSA",
+      "date": "20261223",
+      "market": "spread",
+      "line": -9.5,
+      "detail": "UTSA at Air Force · Dec 23 · 5:30 PM ET"
+    },
+    {
+      "label": "Liberty −3.5",
+      "odds": "−105",
+      "team": "Liberty",
+      "opponent": "New Mexico",
+      "date": "20261223",
+      "market": "spread",
+      "line": -3.5,
+      "detail": "Liberty at New Mexico · Dec 23 · 9:00 PM ET"
+    },
+    {
+      "label": "UNLV −2.5",
+      "odds": "−110",
+      "team": "UNLV",
+      "opponent": "San Diego State",
+      "date": "20261224",
+      "market": "spread",
+      "line": -2.5,
+      "detail": "San Diego State at UNLV · Dec 24 · 7:00 PM ET"
+    },
+    {
+      "label": "Northwestern −2.5",
+      "odds": "−105",
+      "team": "Northwestern",
+      "opponent": "Virginia",
+      "date": "20261226",
+      "market": "spread",
+      "line": -2.5,
+      "detail": "Virginia at Northwestern · Dec 26 · 12:00 PM ET"
+    },
+    {
+      "label": "James Madison −4.5",
+      "odds": "−110",
+      "team": "James Madison",
+      "opponent": "Pittsburgh",
+      "date": "20261226",
+      "market": "spread",
+      "line": -4.5,
+      "detail": "James Madison at Pittsburgh · Dec 26"
+    }
+  ]
+},
   {
     "title": "Indiana–BYU total · single",
     "notes": "Wager $10.00 · Potential payout $19.09 · Open at capture.",
