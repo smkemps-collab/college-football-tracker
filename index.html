@@ -2,10 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lloyd Martin Pick 'Em Tracker</title>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark;background:#0b1422;color:#f0f5ff}body{max-width:940px;margin:auto;padding:24px 15px}h1{font-size:clamp(25px,4vw,38px);margin:0}p{color:#b4c3d7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:12px}.card,.stat{background:#142339;border:1px solid #30425b;border-radius:13px;padding:17px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}.stat strong{font-size:26px;display:block}.stat small{color:#a9bfd9}.pick{font-size:21px;font-weight:750}.note{font-size:13px;color:#b5c6d9}.score{font-size:23px;font-weight:700;margin:14px 0 6px}.status{display:inline-block;padding:4px 9px;background:#37506b;border-radius:30px;font-size:12px}.W{background:#16583d}.L{background:#793940}.P{background:#67551b}.best{color:#f8d16f}button{border:0;border-radius:8px;background:#dbeaff;padding:12px 18px;font-weight:700;cursor:pointer;margin:12px 0;color:#12213a}a{color:#9acbff}.disclaimer{padding:13px;background:#243248;border-left:4px solid #edc565;border-radius:5px}footer{margin-top:25px;font-size:13px;color:#adc0d6}.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.tabs .tab{margin:0;background:#1a304b;color:#c5d7ed;border:1px solid #3c5370}.tabs .tab.active{background:#dbeaff;color:#12213a;border-color:#dbeaff}.tabs .tab:focus-visible{outline:3px solid #f8d16f;outline-offset:2px}[role="tabpanel"][hidden]{display:none}.chance{margin-top:10px}.chance-labels{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px}.chance-bar{height:8px;display:flex;overflow:hidden;border-radius:8px;margin:5px 0}.chance-win{background:#5bd6a0}.chance-push{background:#f8d16f}.chance-loss{background:#f08f96}.points-meter{display:block;width:100%;height:9px;accent-color:#5bd6a0}</style></head>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark;background:#0b1422;color:#f0f5ff}body{max-width:940px;margin:auto;padding:24px 15px}h1{font-size:clamp(25px,4vw,38px);margin:0}p{color:#b4c3d7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:12px}.card,.stat{background:#142339;border:1px solid #30425b;border-radius:13px;padding:17px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}.stat strong{font-size:26px;display:block}.stat small{color:#a9bfd9}.pick{font-size:21px;font-weight:750}.note{font-size:13px;color:#b5c6d9}.score{font-size:23px;font-weight:700;margin:14px 0 6px}.status{display:inline-block;padding:4px 9px;background:#37506b;border-radius:30px;font-size:12px}.W{background:#16583d}.L{background:#793940}.P{background:#67551b}.best{color:#f8d16f}button{border:0;border-radius:8px;background:#dbeaff;padding:12px 18px;font-weight:700;cursor:pointer;margin:12px 0;color:#12213a}a{color:#9acbff}.disclaimer{padding:13px;background:#243248;border-left:4px solid #edc565;border-radius:5px}footer{margin-top:25px;font-size:13px;color:#adc0d6}.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.tabs .tab{margin:0;background:#1a304b;color:#c5d7ed;border:1px solid #3c5370}.tabs .tab.active{background:#dbeaff;color:#12213a;border-color:#dbeaff}.tabs .tab:focus-visible{outline:3px solid #f8d16f;outline-offset:2px}[role="tabpanel"][hidden]{display:none}.chance{margin-top:10px}.chance-labels{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px}.chance-bar{height:8px;display:flex;overflow:hidden;border-radius:8px;margin:5px 0}.chance-win{background:#5bd6a0}.chance-push{background:#f8d16f}.chance-loss{background:#f08f96}.points-meter{display:block;width:100%;height:9px;accent-color:#5bd6a0} .archive-card{margin:10px 0;border:1px solid #30425b;background:#142339;border-radius:10px;padding:12px}.archive-card>summary{cursor:pointer;font-weight:700;color:#dbeaff}.archive-card>section{margin-top:14px}.archive-month{margin-top:24px}.date-heading{grid-column:1/-1;margin:12px 0 0;color:#dbeaff}.date-list{margin:0;padding-left:20px}.date-list li{margin:8px 0}.date-list .status{margin-left:6px}.date-source{color:#a9bfd9;font-size:12px}.date-section{margin:12px 0}</style></head>
 <body><h1>Lloyd Martin Pick 'Em Tracker</h1>
 <p>College football and NFL selections · All times Eastern</p>
-<nav class="tabs" role="tablist" aria-label="Pick weeks">
+<nav class="tabs" role="tablist" aria-label="Pick dates">
+<button type="button" class="tab" id="tab-dates" role="tab" aria-selected="false" aria-controls="panel-dates" tabindex="-1">By date</button>
 <button type="button" class="tab" id="tab-dec18bets" role="tab" aria-selected="false" aria-controls="panel-dec18bets" tabindex="-1">Dec 18–30 · Bets</button>
 <button type="button" class="tab" id="tab-cfpdec" role="tab" aria-selected="false" aria-controls="panel-cfpdec" tabindex="-1">CFP First Round · Dec 18–19</button>
 <button type="button" class="tab" id="tab-bowldec" role="tab" aria-selected="false" aria-controls="panel-bowldec" tabindex="-1">Lloyd Martin · Bowl Week</button>
@@ -38,7 +39,10 @@
 <button type="button" class="tab" id="tab-previous" role="tab" aria-selected="false" aria-controls="panel-previous" tabindex="-1">Oct 15–17 Archive</button>
 <button type="button" class="tab" id="tab-midweek" role="tab" aria-selected="false" aria-controls="panel-midweek" tabindex="-1">Oct 22–23 Archive</button>
 <button type="button" class="tab" id="tab-nfl" role="tab" aria-selected="false" aria-controls="panel-nfl" tabindex="-1">NFL Smoker · Oct 29–Nov 2</button>
+<button type="button" class="tab" id="tab-archive" role="tab" aria-selected="false" aria-controls="panel-archive" tabindex="-1">Archive</button>
 </nav>
+<section id="panel-dates" role="tabpanel" aria-labelledby="tab-dates" hidden><h2>Picks by game date</h2><p class="note">Recent dated selections, newest first. Contest picks and wager legs are listed separately; repeated selections on different tickets are not separate wins or losses for a ticket. Unknown game dates and manually tracked positions remain in their original tabs.</p><button type="button" id="refresh-dates">↻ Refresh scores</button><div id="date-overview"></div></section>
+<section id="panel-archive" role="tabpanel" aria-labelledby="tab-archive" hidden><h2>Older picks archive</h2><p id="archive-note" class="note"></p><div id="archive-items"></div></section>
 <section id="panel-dec18bets" role="tabpanel" aria-labelledby="tab-dec18bets" hidden><h2>December 18–30, 2026 · Bets</h2><p class="note">Nine earlier tickets with known displayed amounts, plus six selections captured Dec 26 with ticket type and stake not visible. All times Eastern. Separate from Pick’Em points. Grand Canyon–Florida appears across both screenshots and is counted once. The new selections are excluded from the dollar totals.</p><div class="stats"><div class="stat"><small>Total wager</small><strong>$92.13</strong></div><div class="stat"><small>Combined displayed payout</small><strong>$296.53</strong></div><div class="stat"><small>Potential net profit if all pay in full</small><strong>$204.40</strong></div><div class="stat"><small>Tickets with amounts shown</small><strong>9</strong></div></div><button id="refresh-dec18bets" type="button">↻ Refresh scores</button><div class="grid"><article class="card"><h3>2-bet round robin (+2791 shown)</h3><div class="pick">Kennesaw State · South Alabama · Connecticut · Indiana</div><p><span class="status">Open at capture · selections incomplete</span></p><p>Wager $12.00 · Displayed payout $57.82</p><p class="note">Individual markets, lines, odds, opponents and dates are not visible. Manual confirmation required; no automatic settlement.</p></article></div><div class="grid" id="dec18-bet-tickets"></div></section>
 <section id="panel-cfpdec" role="tabpanel" aria-labelledby="tab-cfpdec" hidden><h2>College Football Playoff · First Round · December 18–19, 2026</h2><p class="note">Four ATS picks transcribed from the December 17 screenshot. Spreads are screenshot values; tracking only, not submitted to the contest. All times Eastern.</p><div class="stats"><div class="stat"><small>ATS record (W–L–P)</small><strong id="cfpdec-record">0–0–0</strong></div><div class="stat"><small>Games completed</small><strong id="cfpdec-completed">0 / 4</strong></div></div><button id="refresh-cfpdec" type="button">↻ Refresh scores</button><span id="cfpdec-updated" class="note" aria-live="polite">Preparing scoreboard…</span><div class="grid" id="cfpdec-picks"></div></section>
 <section id="panel-bowldec" role="tabpanel" aria-labelledby="tab-bowldec" hidden><h2>Lloyd Martin · December 12–18 Pick’Em Card</h2><p class="note">Five ATS picks · One point each · Times Eastern</p><div class="stats"><div class="stat"><small>ATS record (W–L–P)</small><strong id="bowldec-record">0–0–0</strong></div><div class="stat"><small>Contest points</small><strong id="bowldec-points">0 / 5</strong></div><div class="stat"><small>Games completed</small><strong id="bowldec-completed">0 / 5</strong></div></div><button id="refresh-bowldec" type="button">↻ Refresh scores</button><span id="bowldec-updated" class="note" aria-live="polite">Preparing scoreboard…</span><div class="grid" id="bowldec-picks"></div></section>
@@ -189,9 +193,41 @@
 </section>
 <footer>Live scores, moneyline results, and ATS results for all pick weeks: ESPN public college football and NFL scoreboards (unofficial; availability and browser access are not guaranteed). Refreshes every 60 seconds while open. Live percentages are rough score-and-clock estimates based on the locked line and assumed scoring variation. Booked implied chances use the original ticket prices. ATS margin = selected team's points − opponent's points + selected spread. A final win scores 1, push 0.5, loss 0; Best Pick results count double (Oregon on November 20; Arizona on November 14; Missouri on November 7; SMU on October 31; Cincinnati on October 24; Nebraska on October 17). For feed problems, compare against the <a href="https://www.espn.com/college-football/scoreboard/_/date/20261017" target="_blank" rel="noopener">ESPN scoreboard</a>.</footer>
 <script>
-const tabs=[...document.querySelectorAll('.tabs [role="tab"]')];
-
+// Date ranges are the original card dates; keep a multi-game card intact until its last date ages out.
+const cardDates={dec18bets:'20261230',cfpdec:'20261219',bowldec:'20261218',dec4lloyd:'20261205',week13:'20261128',week12:'20261121',dec5dk:'20261205',dec4trades:'20261204',nov27dk:'20261127',nov25dk:'20261126',nov23dk:'20261123',nov22fd:'20261122',nov21fd:'20261121',nov14dk:'20261114',nov14:'20261114',nfldec27:'20261228',nfldec17:'20261221',nfldec10:'20261214',nfldec3:'20261207',nflnov19:'20261123',nflnov12:'20261116',nov10dk:'20261111',nov7dk:'20261107',bear:'20261107',week10:'20261107',nflnov5:'20261109',nov3:'20261104',week9:'20261031',current:'20261024',previous:'20261017',midweek:'20261023',nfl:'20261102'};
+function archiveCutoff(now=new Date()){
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  const val=type=>Number(parts.find(p=>p.type===type).value);
+  const month=new Date(Date.UTC(val('year'),val('month')-2,1));
+  const last=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+1,0)).getUTCDate();
+  month.setUTCDate(Math.min(val('day'),last));
+  return month.toISOString().slice(0,10).replace(/-/g,'');
+}
+const cutoff=archiveCutoff();
+const nav=document.querySelector('.tabs'),archive=document.getElementById('archive-items'),archiveTab=document.getElementById('tab-archive');
+const datedTabs=[...nav.querySelectorAll('[role="tab"]')].filter(t=>cardDates[t.id.slice(4)]).sort((a,b)=>cardDates[b.id.slice(4)].localeCompare(cardDates[a.id.slice(4)]));
+let archiveCount=0,lastMonth='';
+for(const tab of datedTabs){
+  const id=tab.id.slice(4),date=cardDates[id];
+  const panel=document.getElementById(tab.getAttribute('aria-controls'));
+  if(date<cutoff){
+    const month=date.slice(0,6);
+    if(month!==lastMonth){
+      const heading=document.createElement('h3');heading.className='archive-month';heading.textContent=new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(4,6))-1,1)).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
+      archive.append(heading);lastMonth=month;
+    }
+    const details=document.createElement('details');details.className='archive-card';
+    const summary=document.createElement('summary');summary.textContent=tab.textContent;
+    details.append(summary,panel);archive.append(details);
+    panel.hidden=false;panel.removeAttribute('role');panel.removeAttribute('aria-labelledby');
+    tab.remove();archiveCount++;
+  }else nav.insertBefore(tab,archiveTab);
+}
+archiveTab.textContent='Archive ('+archiveCount+')';
+document.getElementById('archive-note').textContent=archiveCount+' cards older than one calendar month (before '+cutoff.slice(4,6)+'/'+cutoff.slice(6,8)+'/'+cutoff.slice(0,4)+'). Newest first. Expand any card to see its original picks, tickets, and results. No picks deleted.';
+const tabs=[...nav.querySelectorAll('[role="tab"]')];
 function selectTab(id){
+  if(id==='dates')renderDateOverview();
   for(const tab of tabs){
     const selected=tab.id==='tab-'+id;
     tab.classList.toggle('active',selected);
@@ -200,7 +236,6 @@ function selectTab(id){
     document.getElementById(tab.getAttribute('aria-controls')).hidden=!selected;
   }
 }
-
 tabs.forEach((tab,index)=>{
   tab.addEventListener('click',()=>selectTab(tab.id.slice(4)));
   tab.addEventListener('keydown',event=>{
@@ -212,8 +247,7 @@ tabs.forEach((tab,index)=>{
     else return;
     event.preventDefault();
     const next=tabs[nextIndex];
-    selectTab(next.id.slice(4));
-    next.focus();
+    selectTab(next.id.slice(4));next.focus();
   });
 });
 const nov27DraftKingsTickets=[
@@ -2583,14 +2617,68 @@ const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+
 const equivalent=(x,s)=>{let names=[x?.team?.displayName,x?.team?.shortDisplayName,x?.team?.location,x?.team?.name,x?.team?.abbreviation].filter(Boolean).map(norm);return (aliases[s]||[s]).some(t=>names.some(n=>n===norm(t)||n.startsWith(norm(t)+' ')))};
 let events=[];
 const readableDate=d=>{const dt=new Date(d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6,8)+'T12:00:00Z');return dt.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});};
+function renderDateOverview(){
+  const groups=new Map();
+  const add=(date,source,label,game,result)=>{
+    if(!date||date<cutoff)return;
+    if(!groups.has(date))groups.set(date,[]);
+    groups.get(date).push({source,label,game,result});
+  };
+  const grade=n=>n>0?'W':n<0?'L':'P';
+  const collections=[
+    ['Lloyd Martin',week13Picks],['Lloyd Martin',week12Picks],['Lloyd Martin',dec4LloydPicks],['Lloyd Martin bowl',bowlDecPicks],['CFP ATS',cfpDecPicks],
+    ['NFL Week 16',nflDec27Picks,'nfl'],['NFL Smoker',nflDec17Picks,'nfl'],['NFL Smoker',nflDec10Picks,'nfl'],['NFL Smoker',nflDec3Picks,'nfl'],['NFL Smoker',nflNov19Picks,'nfl']
+  ];
+  for(const [source,items,league] of collections)for(const p of items){
+    const g=p.result||find([p.team,p.opponent,p.spread],p.date,league);
+    add(p.date,source,p.team+' '+(p.spread>0?'+':'')+p.spread+' vs. '+p.opponent+(p.best?' ★ Best pick':''),g,g?.final&&Number.isFinite(g.margin)?grade(g.margin):'');
+  }
+  for(const [source,tickets] of [['Bet',dec18BetTickets],['DraftKings',nov27DraftKingsTickets],['DraftKings',nov25DraftKingsTickets],['DraftKings',nov23DraftKingsTickets],['FanDuel',nov22FanDuelTickets]]){
+    for(const ticket of tickets)for(const p of ticket.legs){
+      if(!p.date)continue;
+      const manual=['golf','player','half-total','incomplete'].includes(p.market);
+      let g=manual?null:find([p.team,p.opponent,0],p.date,p.league);
+      if(p.capturedFinal&&(!g?.final||![g.sa,g.sb].every(Number.isFinite)))g={...p.capturedFinal,final:true};
+      let result='';
+      if(g?.final&&[g.sa,g.sb].every(Number.isFinite)){
+        const under=p.market==='team-under'||(p.market==='total'&&/\bunder\b/i.test(p.label));
+        const margin=p.market==='moneyline'?g.sa-g.sb:p.market==='spread'?g.sa-g.sb+p.line:p.market==='total'?(under?p.line-g.sa-g.sb:g.sa+g.sb-p.line):p.market==='team-over'?g.sa-p.line:p.market==='team-under'?p.line-g.sa:NaN;
+        if(Number.isFinite(margin))result=grade(margin);
+      }
+      add(p.date,source+' · '+ticket.title,p.label+(p.odds?' ('+p.odds+')':'')+(p.team&&p.opponent?' · '+p.team+' vs. '+p.opponent:''),g,result);
+    }
+  }
+  const manual=[
+    ['20261204','Trades','Utah first-quarter ML vs. Texas Tech'],['20261204','Trades','North Texas + Wake Forest combo (Wake Forest ML won; North Texas game Dec 5)'],
+    ['20261205','DraftKings','UTSA -4.5 vs. North Texas'],['20261205','DraftKings','Indiana -14 vs. UCLA'],['20261205','DraftKings','Gonzaga–UCLA total (line/direction not visible)'],
+    ['20270125','DraftKings future','Indiana CFP national champion (+2000) · app date']
+  ];
+  for(const [date,source,label] of manual)add(date,source,label,null,'');
+  const root=document.getElementById('date-overview');root.replaceChildren();
+  if(!groups.size){root.textContent='No dated selections in the current window.';return;}
+  for(const date of [...groups.keys()].sort().reverse()){
+    const rows=groups.get(date),section=document.createElement('section');section.className='card date-section';
+    const title=document.createElement('h3');title.textContent=new Date(date.slice(0,4)+'-'+date.slice(4,6)+'-'+date.slice(6,8)+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+    const list=document.createElement('ul');list.className='date-list';
+    for(const row of rows){
+      const item=document.createElement('li'),label=document.createElement('span'),badge=document.createElement('span'),source=document.createElement('div');
+      label.textContent=row.label;badge.className='status '+row.result;
+      badge.textContent=({W:'Won',L:'Lost',P:'Push'})[row.result]||(row.game?.live?'Live':row.game?.final?'Verify settlement':'Unverified');
+      source.className='date-source';source.textContent=row.source+(row.game&&[row.game.sa,row.game.sb].every(Number.isFinite)?' · '+row.game.sa+'–'+row.game.sb:'');
+      item.append(label,badge,source);list.append(item);
+    }
+    section.append(title,list);root.append(section);
+  }
+}
 function renderPickCollection(items,gridId,recordId,completedId,pointsId){
-let w=0,l=0,push=0,done=0,points=0;
-document.getElementById(gridId).innerHTML=items.map(p=>{
+let w=0,l=0,push=0,done=0,points=0,lastDate='';
+document.getElementById(gridId).innerHTML=[...items].sort((a,b)=>a.date.localeCompare(b.date)).map(p=>{
+const heading=p.date===lastDate?'':'<h3 class="date-heading">'+readableDate(p.date)+'</h3>';lastDate=p.date;
 const f=p.result||find([p.team,p.opponent,p.spread],p.date,(items===nflDec27Picks||items===nflPicks||items===nflNov5Picks||items===nflNov12Picks||items===nflNov19Picks||items===nflDec3Picks||items===nflDec17Picks||items===nflDec10Picks)?'nfl':'college-football'),signed=(p.spread>0?'+':'')+p.spread;
 let status='Scheduled',cls='',score='Not started',details=readableDate(p.date)+(p.time?' · '+p.time+' ET':'');
 if(f){if(f.final&&Number.isFinite(f.margin)){done++;if(f.margin>0){w++;points+=p.best?2:1;status='Covered';cls='W'}else if(f.margin<0){l++;status='Missed';cls='L'}else{push++;points+=p.best?1:.5;status='Push';cls='P'}}else if(f.live&&Number.isFinite(f.margin))status=f.margin>0?'Currently covering':f.margin<0?'Currently not covering':'At push';
 if((f.live||f.final)&&Number.isFinite(f.sa)&&Number.isFinite(f.sb)){score=p.team+' '+f.sa+' · '+p.opponent+' '+f.sb;details='ATS margin '+(f.margin>0?'+':'')+f.margin+' · '+(f.detail||'')}else if(f.detail)details=f.detail;}
-return '<div class="card"><div class="pick">'+p.team+' '+signed+(p.best?' <span class="best">'+(items===nflDec27Picks?'★ BEST PICK':'★ 2× BEST')+'</span>':'')+'</div><p>'+p.venue+' '+p.opponent+' · '+readableDate(p.date)+(p.time?' · '+p.time+' ET':'')+(p.tv?' · '+p.tv:'')+'</p><span class="status '+cls+'">'+status+'</span><div class="score">'+score+'</div><div class="note">'+details+'</div>'+chanceMeter(f,'spread',p.spread,false,cls)+'</div>';
+return heading+'<div class="card"><div class="pick">'+p.team+' '+signed+(p.best?' <span class="best">'+(items===nflDec27Picks?'★ BEST PICK':'★ 2× BEST')+'</span>':'')+'</div><p>'+p.venue+' '+p.opponent+' · '+readableDate(p.date)+(p.time?' · '+p.time+' ET':'')+(p.tv?' · '+p.tv:'')+'</p><span class="status '+cls+'">'+status+'</span><div class="score">'+score+'</div><div class="note">'+details+'</div>'+chanceMeter(f,'spread',p.spread,false,cls)+'</div>';
 }).join('');
 document.getElementById(recordId).textContent=w+'–'+l+'–'+push;
 document.getElementById(completedId).textContent=done+' / '+items.length;
@@ -2720,5 +2808,8 @@ async function refreshBasketball(){
   renderWeek9DraftKings(nov22FanDuelTickets,'nov22-fd-tickets');
   renderWeek9DraftKings(nov27DraftKingsTickets,'nov27-dk-tickets');renderWeek9DraftKings(nov25DraftKingsTickets,'nov25-dk-tickets');renderWeek9DraftKings(nov23DraftKingsTickets,'nov23-dk-tickets');
 }
-renderCFPDec();renderBowlDec();renderDec4Lloyd();renderWeek13();renderWeek12();renderNov14();renderBear();renderWeek10();renderWeek9();render();renderCurrent();renderNFL();renderWeek9DraftKings(dec18BetTickets,'dec18-bet-tickets');selectTab('dec18bets');refresh();refreshNFL();refreshBasketball();setInterval(refresh,60000);setInterval(refreshNFL,60000);setInterval(refreshBasketball,60000);
+renderCFPDec();renderBowlDec();renderDec4Lloyd();renderWeek13();renderWeek12();renderNov14();renderBear();renderWeek10();renderWeek9();render();renderCurrent();renderNFL();renderWeek9DraftKings(dec18BetTickets,'dec18-bet-tickets');selectTab('dates');
+function refreshAndSummarize(){return Promise.allSettled([refresh(),refreshNFL(),refreshBasketball()]).then(renderDateOverview);}
+document.getElementById('refresh-dates').addEventListener('click',refreshAndSummarize);
+refreshAndSummarize();setInterval(refreshAndSummarize,60000);
 </script></body></html>
